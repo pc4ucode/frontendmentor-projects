@@ -1,0 +1,9 @@
+node_modules/
+.turbo/
+.angular/
+.chrome-headless-profile/
+**/dist/
+**/coverage/
+apps/mfe-ip-address-tracker/public/mfe.js
+apps/mfe-ip-address-tracker/public/mfe.css
+apps/mfe-ip-address-tracker/public/assets/

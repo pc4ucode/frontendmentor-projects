@@ -1,0 +1,45 @@
+@import "@pc4ucode/design-tokens/tokens.css";
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--color-background);
+}
+
+body {
+  font-family: var(--font-family-sans);
+  color: var(--color-text);
+}
+
+.portfolio-runtime,
+.portfolio-mfe-slot {
+  display: block;
+}
+.portfolio-mfe-slot {
+  min-height: 40rem;
+}
+
+#root-config-status,
+.mfe-load-error {
+  box-sizing: border-box;
+  max-width: var(--size-content);
+  margin: var(--space-8) auto;
+  padding: var(--space-6);
+}
+
+.mfe-load-error {
+  border: 1px solid #f3b7b3;
+  border-radius: var(--radius-md);
+  background: #fff4f2;
+  color: var(--color-danger);
+}
+
+.mfe-load-error button {
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-danger);
+  color: #ffffff;
+  cursor: pointer;
+}

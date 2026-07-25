@@ -1,0 +1,43 @@
+{
+  "name": "@pc4ucode/mfe-ip-address-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --config vite.mfe.config.ts --outDir public --emptyOutDir false && concurrently \"vite --port 4201 --strictPort\" \"vite build --config vite.mfe.config.ts --outDir public --emptyOutDir false --watch\"",
+    "dev:standalone": "vite --port 4201 --strictPort",
+    "build": "vue-tsc --noEmit && vite build && vite build --config vite.mfe.config.ts --outDir dist --emptyOutDir false",
+    "preview": "vite preview --port 4201 --strictPort",
+    "lint": "eslint src vite.config.ts vite.mfe.config.ts",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "node -e \"console.log('mfe-ip-address-tracker: source project has no automated tests')\""
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.47",
+    "@vue-leaflet/vue-leaflet": "^0.10.1",
+    "leaflet": "^1.9.4",
+    "pinia": "^3.0.2",
+    "single-spa-vue": "^3.0.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.1",
+    "vuetify": "^3.8.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.16",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.24.0",
+    "eslint-plugin-vue": "^9.33.0",
+    "globals": "^15.15.0",
+    "husky": "^9.1.7",
+    "pinst": "^3.0.0",
+    "prettier": "^3.5.3",
+    "sass": "^1.86.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.29.1",
+    "vite": "^5.4.18",
+    "vite-plugin-vuetify": "^2.1.2",
+    "vue-eslint-parser": "^9.4.3",
+    "vue-tsc": "^2.2.8"
+  }
+}

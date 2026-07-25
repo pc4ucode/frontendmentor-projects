@@ -1,0 +1,15 @@
+{
+  "name": "@pc4ucode/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "build": "node -e \"const fs=require('node:fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('src/tokens.css','dist/tokens.css')\"",
+    "lint": "node -e \"console.log('design-tokens: no CSS linter configured')\"",
+    "typecheck": "node -e \"console.log('design-tokens: no TypeScript')\"",
+    "test": "node -e \"console.log('design-tokens: static CSS tokens only')\""
+  }
+}

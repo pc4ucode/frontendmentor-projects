@@ -1,0 +1,16 @@
+node_modules/
+.pnpm-store/
+.turbo/
+.angular/
+dist/
+coverage/
+*.log
+.env
+.env.local
+.env.*.local
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.chrome-headless-profile/
+.*.log

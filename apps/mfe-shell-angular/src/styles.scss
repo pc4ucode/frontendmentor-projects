@@ -1,0 +1,17 @@
+@use "@pc4ucode/design-tokens/tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+html {
+  min-width: 20rem;
+}
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  background: var(--color-background);
+}
+button,
+input {
+  font: inherit;
+}

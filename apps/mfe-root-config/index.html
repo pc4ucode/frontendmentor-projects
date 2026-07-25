@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfólio de desafios Frontend Mentor executados como microfrontends."
+    />
+    <title>PC4UCode · Frontend Mentor</title>
+    <script type="systemjs-importmap">
+      {
+        "imports": {
+          "@pc4ucode/mfe-shell-angular": "http://localhost:4200/main.js",
+          "@pc4ucode/mfe-ip-address-tracker": "http://localhost:4201/mfe.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>Este portfólio precisa de JavaScript para executar os microfrontends.</noscript>
+    <div id="root-config-status" role="status">Carregando portfólio…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
