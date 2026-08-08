@@ -91,6 +91,24 @@ pnpm typecheck       # valida os tipos TypeScript
 Para servir o bundle do microfrontend em outro endereço, defina `VITE_MFE_BASE_URL`
 antes do build. Quando não informada, a URL padrão é `http://localhost:4201/`.
 
+### Codex e AGENTS.md
+
+Ao trabalhar neste projeto com o Codex, leia a cadeia de instruções na seguinte ordem:
+
+1. [`../../AGENTS.md`](../../AGENTS.md) — regras gerais do monorepo;
+2. [`../AGENTS.md`](../AGENTS.md) — contrato comum dos microfrontends;
+3. [`AGENTS.md`](AGENTS.md) — regras específicas do IP Address Tracker.
+
+O arquivo mais próximo complementa as regras anteriores e prevalece em caso de conflito. Para este
+app, ele protege especialmente a criação de Pinia e Router por montagem, as bases diferentes entre
+standalone e single-spa, o ciclo de vida de `mfe.css`, a resolução por `VITE_MFE_BASE_URL` e a
+validação segura de futuras consultas de IP ou domínio.
+
+Atualize o `AGENTS.md` local quando comandos, ciclos de vida, integrações ou riscos deste app
+mudarem. Convenções comuns a todos os MFEs pertencem a `apps/AGENTS.md`; regras de todo o monorepo
+pertencem ao arquivo raiz. A seção `## Code Review Rules` também é usada pelo Codex para revisar
+alterações deste diretório no GitHub.
+
 ---
 
 ## English
@@ -180,3 +198,21 @@ pnpm typecheck       # checks TypeScript types
 
 To serve the microfrontend bundle from a different address, set `VITE_MFE_BASE_URL`
 before building. Its default value is `http://localhost:4201/`.
+
+### Codex and AGENTS.md
+
+When working on this project with Codex, read the instruction chain in this order:
+
+1. [`../../AGENTS.md`](../../AGENTS.md) — monorepo-wide rules;
+2. [`../AGENTS.md`](../AGENTS.md) — shared microfrontend contract;
+3. [`AGENTS.md`](AGENTS.md) — IP Address Tracker-specific rules.
+
+The closest file extends the earlier guidance and takes precedence when rules conflict. For this
+application, it specifically protects per-mount Pinia and Router creation, the different standalone
+and single-spa bases, the `mfe.css` lifecycle, asset resolution through `VITE_MFE_BASE_URL`, and
+safe validation for future IP or domain lookups.
+
+Update the local `AGENTS.md` when this application's commands, lifecycles, integrations, or risks
+change. Conventions shared by every MFE belong in `apps/AGENTS.md`; repository-wide rules belong in
+the root file. Its `## Code Review Rules` section is also used by Codex when reviewing changes under
+this directory on GitHub.
