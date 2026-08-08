@@ -63,19 +63,57 @@ Comandos disponíveis:
 ### Estrutura
 
 ```text
+AGENTS.md                      # instruções gerais para agentes e revisões
 apps/
+  AGENTS.md                    # contrato comum dos microfrontends
   mfe-root-config/            # orquestrador TypeScript
+    AGENTS.md                  # regras de composição e fallback
   mfe-shell-angular/          # experiência visual do portfólio
+    AGENTS.md                  # regras específicas do shell Angular
   mfe-ip-address-tracker/     # desafio Vue 3 migrado
+    AGENTS.md                  # regras específicas do app Vue
 packages/
+  AGENTS.md                    # regras dos contratos compartilhados
   shared-types/               # contratos de domínio
   shared-events/              # eventos CustomEvent tipados
   shared-config/              # rotas, nomes e catálogo
   design-tokens/              # tokens CSS básicos
+.github/
+  pull_request_template.md    # checklist de qualidade e deploy
 docs/
   adr/                        # decisões arquiteturais
   architecture.md
 ```
+
+### Codex e AGENTS.md
+
+O repositório usa arquivos [`AGENTS.md`](AGENTS.md) versionados para fornecer contexto persistente
+ao Codex e a outros agentes compatíveis. Eles descrevem arquitetura, comandos, estilo, testes,
+segurança, pull requests, implantação e regras de revisão que não devem depender de uma conversa.
+
+O Codex monta uma cadeia de instruções da raiz do repositório até o diretório em que o trabalho é
+realizado. Regras mais próximas do arquivo alterado são mais específicas e prevalecem quando houver
+conflito. Neste monorepo, as cadeias principais são:
+
+| Área alterada          | Instruções aplicadas, em ordem                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Repositório em geral   | [`/AGENTS.md`](AGENTS.md)                                                                                     |
+| Root config            | raiz → [`apps/AGENTS.md`](apps/AGENTS.md) → [`mfe-root-config`](apps/mfe-root-config/AGENTS.md)               |
+| Shell Angular          | raiz → [`apps/AGENTS.md`](apps/AGENTS.md) → [`mfe-shell-angular`](apps/mfe-shell-angular/AGENTS.md)           |
+| IP Address Tracker     | raiz → [`apps/AGENTS.md`](apps/AGENTS.md) → [`mfe-ip-address-tracker`](apps/mfe-ip-address-tracker/AGENTS.md) |
+| Pacotes compartilhados | raiz → [`packages/AGENTS.md`](packages/AGENTS.md)                                                             |
+
+Antes de iniciar uma alteração, leia a cadeia aplicável. Atualize o arquivo mais próximo quando a
+regra pertencer somente a uma unidade; altere um arquivo ancestral apenas quando a convenção valer
+para todos os seus descendentes. Evite duplicar a mesma regra em vários níveis.
+
+As seções `## Code Review Rules` orientam as revisões do Codex no GitHub. Elas concentram riscos
+comportamentais e arquiteturais, enquanto formatação, lint, tipos, testes e build continuam sob os
+comandos automatizados do projeto. Ao criar um novo MFE, adicione um `AGENTS.md` local quando ele
+tiver framework, ciclo de vida, comandos ou riscos diferentes dos já cobertos por `apps/AGENTS.md`.
+
+Consulte também a
+[documentação oficial sobre instruções com AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
 ### Adicionar um novo microfrontend
 
@@ -184,19 +222,58 @@ Available commands:
 ### Structure
 
 ```text
+AGENTS.md                      # repository-wide agent and review instructions
 apps/
+  AGENTS.md                    # shared microfrontend contract
   mfe-root-config/            # TypeScript orchestrator
+    AGENTS.md                  # composition and fallback rules
   mfe-shell-angular/          # portfolio visual experience
+    AGENTS.md                  # Angular shell-specific rules
   mfe-ip-address-tracker/     # migrated Vue 3 challenge
+    AGENTS.md                  # Vue application-specific rules
 packages/
+  AGENTS.md                    # shared contract rules
   shared-types/               # domain contracts
   shared-events/              # typed CustomEvent events
   shared-config/              # routes, names, and catalog
   design-tokens/              # basic CSS tokens
+.github/
+  pull_request_template.md    # quality and deployment checklist
 docs/
   adr/                        # architecture decisions
   architecture.md
 ```
+
+### Codex and AGENTS.md
+
+This repository uses versioned [`AGENTS.md`](AGENTS.md) files to provide persistent context to
+Codex and other compatible agents. They describe architecture, commands, style, tests, security,
+pull requests, deployment, and review rules that should not depend on a conversation.
+
+Codex builds an instruction chain from the repository root down to the directory where work is
+performed. Rules closer to the changed file are more specific and take precedence when guidance
+conflicts. The main chains in this monorepo are:
+
+| Changed area         | Instructions applied in order                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Repository-wide work | [`/AGENTS.md`](AGENTS.md)                                                                                     |
+| Root config          | root → [`apps/AGENTS.md`](apps/AGENTS.md) → [`mfe-root-config`](apps/mfe-root-config/AGENTS.md)               |
+| Angular shell        | root → [`apps/AGENTS.md`](apps/AGENTS.md) → [`mfe-shell-angular`](apps/mfe-shell-angular/AGENTS.md)           |
+| IP Address Tracker   | root → [`apps/AGENTS.md`](apps/AGENTS.md) → [`mfe-ip-address-tracker`](apps/mfe-ip-address-tracker/AGENTS.md) |
+| Shared packages      | root → [`packages/AGENTS.md`](packages/AGENTS.md)                                                             |
+
+Read the applicable chain before starting a change. Update the closest file when a rule belongs to
+only one unit; change an ancestor file only when the convention applies to all its descendants.
+Avoid duplicating the same rule at multiple levels.
+
+The `## Code Review Rules` sections guide Codex reviews on GitHub. They focus on behavioral and
+architectural risks, while formatting, linting, types, tests, and builds remain enforced by the
+project's automated commands. When adding a new MFE, create a local `AGENTS.md` if its framework,
+lifecycle, commands, or risks differ from the guidance already covered by `apps/AGENTS.md`.
+
+See the
+[official documentation for custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+for discovery and precedence details.
 
 ### Adding a new microfrontend
 
